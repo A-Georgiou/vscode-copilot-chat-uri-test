@@ -33,6 +33,13 @@ function configureDevPackages() {
 //#endregion
 
 export function activate(context: ExtensionContext, forceActivation?: boolean) {
+	console.log('🎉🎉🎉 VSCODE-COPILOT-CHAT EXTENSION ACTIVATING - YOU SHOULD SEE THIS! 🎉🎉🎉');
+
+	// Show a notification to confirm our dev extension is loading
+	import('vscode').then(vscode => {
+		vscode.window.showInformationMessage('🚀 DEV VERSION OF COPILOT CHAT IS LOADING! 🚀');
+	});
+
 	return baseActivate({
 		context,
 		registerServices,

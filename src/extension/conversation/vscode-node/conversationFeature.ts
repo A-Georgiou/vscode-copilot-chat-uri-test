@@ -36,6 +36,7 @@ import { InlineCodeSymbolLinkifier } from '../../linkify/vscode-node/inlineCodeS
 import { NotebookCellLinkifier } from '../../linkify/vscode-node/notebookCellLinkifier';
 import { SymbolLinkifier } from '../../linkify/vscode-node/symbolLinkifier';
 import { IntentDetector } from '../../prompt/node/intentDetector';
+import { registerUriHandlerTestCommand } from '../../uriHandler/vscode-node/testUriHandlerCommand';
 import { SemanticSearchTextSearchProvider } from '../../workspaceSemanticSearch/node/semanticSearchTextSearchProvider';
 import { GitHubPullRequestProviders } from '../node/githubPullRequestProviders';
 import { startFeedbackCollection } from './feedbackCollection';
@@ -269,6 +270,7 @@ export class ConversationFeature implements IExtensionContribution {
 			}),
 			this.instantiationService.invokeFunction(startFeedbackCollection),
 			registerLinkCommands(this.telemetryService),
+			registerUriHandlerTestCommand(this.logService),
 			this.linkifyService.registerGlobalLinkifier({
 				create: () => this.instantiationService.createInstance(InlineCodeSymbolLinkifier)
 			}),
